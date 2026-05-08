@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Complete Math Study Guide — Exam Ready</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+  :root {
+    --red: #c0392b; --dark: #1a1a2e; --blue: #2471a3; --green: #1e8449;
+    --purple: #7d3c98; --orange: #d35400; --light: #f8f9fa; --gold: #f39c12;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #222; font-size: 15px; }
+
+  /* HEADER */
+  .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white; padding: 40px 30px; text-align: center; }
+  .hero h1 { font-size: 2.4em; font-weight: 800; letter-spacing: -1px; }
+  .hero p { font-size: 1.1em; opacity: 0.85; margin-top: 8px; }
+  .badges { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 18px; border-radius: 20px; font-size: 0.85em; }
+
+  /* NAV */
+  .nav { background: var(--dark); position: sticky; top: 0; z-index: 100;
+    display: flex; gap: 4px; padding: 8px 20px; flex-wrap: wrap; border-bottom: 3px solid var(--red); }
+  .nav a { color: #ccc; text-decoration: none; padding: 6px 14px; border-radius: 6px;
+    font-size: 0.82em; font-weight: 600; transition: all 0.2s; }
+  .nav a:hover { background: var(--red); color: white; }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+  /* MODULE CARD */
+  .module { background: white; border-radius: 14px; margin-bottom: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.09); overflow: hidden; }
+  .module-header { padding: 22px 30px; color: white; display: flex; align-items: center; gap: 16px; }
+  .module-header h2 { font-size: 1.4em; font-weight: 800; }
+  .module-header .num { width: 50px; height: 50px; background: rgba(255,255,255,0.2);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.5em; font-weight: 900; flex-shrink: 0; }
+  .mod1 .module-header { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .mod2 .module-header { background: linear-gradient(135deg, #2471a3, #3498db); }
+  .mod3 .module-header { background: linear-gradient(135deg, #1e8449, #27ae60); }
+  .mod4 .module-header { background: linear-gradient(135deg, #7d3c98, #9b59b6); }
+  .mod5 .module-header { background: linear-gradient(135deg, #d35400, #e67e22); }
+
+  .module-body { padding: 28px 30px; }
+
+  /* SECTION TABS */
+  .section-label { font-size: 0.72em; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1.5px; padding: 4px 12px; border-radius: 12px; display: inline-block;
+    margin-bottom: 10px; }
+  .lbl-formula { background: #fde8e8; color: var(--red); }
+  .lbl-notes { background: #e8f4fd; color: var(--blue); }
+  .lbl-questions { background: #e8fde8; color: var(--green); }
+
+  /* FORMULA BOX */
+  .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px; margin-bottom: 28px; }
+  .formula-card { background: #fff8f8; border: 1.5px solid #f5c6c6; border-radius: 10px;
+    padding: 14px 18px; }
+  .formula-card h4 { color: var(--red); font-size: 0.85em; text-transform: uppercase;
+    letter-spacing: 0.5px; margin-bottom: 8px; }
+  .formula-card .f { background: #1a1a2e; color: #f0f0f0; padding: 10px 14px;
+    border-radius: 7px; font-size: 0.92em; margin-top: 6px; overflow-x: auto; }
+
+  /* NOTES */
+  .notes-box { background: #f0f7ff; border-left: 4px solid var(--blue);
+    padding: 16px 20px; border-radius: 0 10px 10px 0; margin-bottom: 28px; }
+  .notes-box ul { padding-left: 20px; }
+  .notes-box li { margin-bottom: 7px; line-height: 1.6; }
+  .notes-box strong { color: var(--dark); }
+  .tip { background: #fffbea; border-left: 4px solid var(--gold); padding: 10px 16px;
+    border-radius: 0 8px 8px 0; margin-top: 10px; font-size: 0.9em; }
+  .tip::before { content: "💡 Tip: "; font-weight: 700; color: var(--gold); }
+
+  /* QUESTIONS */
+  .q-block { background: #f6fff6; border: 1.5px solid #a9dfbf; border-radius: 10px;
+    margin-bottom: 16px; overflow: hidden; }
+  .q-head { display: flex; align-items: center; gap: 12px; padding: 13px 18px;
+    background: linear-gradient(90deg, #1e8449, #27ae60); color: white; }
+  .q-num { background: rgba(255,255,255,0.25); width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85em; flex-shrink: 0; }
+  .q-type { font-size: 0.75em; opacity: 0.85; background: rgba(255,255,255,0.2);
+    padding: 2px 10px; border-radius: 10px; margin-left: auto; }
+  .q-body { padding: 16px 18px; }
+  .q-text { font-weight: 600; margin-bottom: 12px; color: #1a1a2e; }
+  .sol-toggle { background: #27ae60; color: white; border: none; padding: 7px 18px;
+    border-radius: 20px; cursor: pointer; font-size: 0.82em; font-weight: 700;
+    margin-bottom: 10px; transition: background 0.2s; }
+  .sol-toggle:hover { background: #1e8449; }
+  .solution { background: white; border: 1px solid #a9dfbf; border-radius: 8px;
+    padding: 16px; margin-top: 8px; display: none; }
+  .solution.open { display: block; }
+  .sol-step { margin-bottom: 10px; padding-left: 16px; border-left: 3px solid #27ae60; }
+  .sol-step .step-n { font-size: 0.75em; font-weight: 800; color: #27ae60;
+    text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* FORMULA SUMMARY TABLE */
+  .formula-table { width: 100%; border-collapse: collapse; margin-bottom: 28px; }
+  .formula-table th { background: #1a1a2e; color: white; padding: 10px 14px;
+    text-align: left; font-size: 0.85em; }
+  .formula-table td { padding: 9px 14px; border-bottom: 1px solid #eee; font-size: 0.9em; }
+  .formula-table tr:hover { background: #f8f0ff; }
+  .formula-table tr:nth-child(even) { background: #fafafa; }
+
+  /* DIVIDERS */
+  .section-divider { border: none; border-top: 2px dashed #ddd; margin: 24px 0; }
+
+  /* IMPORTANT BOX */
+  .important { background: linear-gradient(135deg, #fff3cd, #ffeeba);
+    border: 2px solid #ffc107; border-radius: 10px; padding: 14px 18px;
+    margin-bottom: 20px; }
+  .important::before { content: "⚠️ Important: "; font-weight: 800; color: #856404; }
+
+  /* BLUEPRINT SUMMARY */
+  .blueprint { background: #1a1a2e; color: white; border-radius: 12px; padding: 24px 28px;
+    margin-bottom: 40px; }
+  .blueprint h2 { font-size: 1.4em; margin-bottom: 16px; color: #f39c12; }
+  .bp-row { display: flex; align-items: center; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .bp-mod { width: 130px; font-weight: 700; font-size: 0.85em; opacity: 0.8; }
+  .bp-bar { flex: 1; background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; }
+  .bp-fill { height: 100%; border-radius: 4px; }
+  .bp-hrs { font-size: 0.8em; opacity: 0.7; width: 60px; text-align: right; }
+
+  /* PRINT */
+  @media print {
+    .nav { display: none; }
+    .solution { display: block !important; }
+    .sol-toggle { display: none; }
+    .module { box-shadow: none; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>📐 Complete Mathematics Study Guide</h1>
+  <p>Formulas · Notes · Question Blueprint with Solutions</p>
+  <div class="badges">
+    <span class="badge">📘 Module 1 — Eigenvalues & Eigenvectors (12 hrs)</span>
+    <span class="badge">📗 Module 2 — Differentiation (6 hrs)</span>
+    <span class="badge">📙 Module 3 — Integration (8 hrs)</span>
+    <span class="badge">📕 Module 4 — Rectification (4 hrs)</span>
+    <span class="badge">📒 Module 5 — Multiple Integration (15 hrs)</span>
+  </div>
+</div>
+
+<div class="nav">
+  <a href="#m1">M1: Eigenvalues</a>
+  <a href="#m2">M2: Differentiation</a>
+  <a href="#m3">M3: Integration</a>
+  <a href="#m4">M4: Rectification</a>
+  <a href="#m5">M5: Multiple Integration</a>
+  <a href="#blueprint">📋 Blueprint</a>
+</div>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════ MODULE 1 ══════════════════════════════════════════ -->
+<div class="module mod1" id="m1">
+  <div class="module-header">
+    <div class="num">1</div>
+    <div>
+      <h2>Eigenvalues and Eigenvectors</h2>
+      <div style="opacity:0.85;font-size:0.9em;margin-top:4px;">CO1 · 12 Hours · Units 1.1 – 1.5</div>
+    </div>
+  </div>
+  <div class="module-body">
+
+    <!-- FORMULAS -->
+    <div class="section-label lbl-formula">📐 Formula Sheet</div>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h4>Characteristic Equation</h4>
+        <div class="f">\[\det(A - \lambda I) = 0\]</div>
+        <div style="font-size:0.85em;margin-top:8px;color:#555;">λ = eigenvalues, I = identity matrix</div>
+      </div>
+      <div class="formula-card">
+        <h4>Cayley-Hamilton Theorem</h4>
+        <div class="f">\[p(\lambda) = 0 \Rightarrow p(A) = 0\]</div>
+        <div style="font-size:0.85em;margin-top:8px;color:#555;">Every matrix satisfies its own characteristic equation</div>
+      </div>
+      <div class="formula-card">
+        <h4>Eigenvector Condition</h4>
+        <div class="f">\[A\mathbf{x} = \lambda \mathbf{x}\]
+\[(A - \lambda I)\mathbf{x} = \mathbf{0}\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>For 2×2 Matrix</h4>
+        <div class="f">\[\lambda^2 - \text{tr}(A)\,\lambda + \det(A) = 0\]</div>
+        <div style="font-size:0.85em;margin-top:8px;color:#555;">tr(A) = sum of diagonal elements</div>
+      </div>
+      <div class="formula-card">
+        <h4>Diagonalization</h4>
+        <div class="f">\[D = P^{-1}AP\]</div>
+        <div style="font-size:0.85em;margin-top:8px;color:#555;">P = modal matrix (columns = eigenvectors), D = diagonal matrix of eigenvalues</div>
+      </div>
+      <div class="formula-card">
+        <h4>Function of Matrix (via C-H)</h4>
+        <div class="f">\[A^n = P D^n P^{-1}\]
+\[e^A = P\,e^D P^{-1}\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Sum & Product of Eigenvalues</h4>
+        <div class="f">\[\sum \lambda_i = \text{tr}(A)\]
+\[\prod \lambda_i = \det(A)\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Inverse via Cayley-Hamilton</h4>
+        <div class="f">\[A^{-1} = \frac{1}{\det(A)}\bigl[p(A) \text{ terms}\bigr]\]</div>
+        <div style="font-size:0.85em;margin-top:8px;color:#555;">Express A⁻¹ using C-H: from p(A)=0, solve for A⁻¹</div>
+      </div>
+    </div>
+
+    <div class="important">For a 3×3 matrix A with char. eq. λ³ + c₂λ² + c₁λ + c₀ = 0, Cayley-Hamilton gives: A³ + c₂A² + c₁A + c₀I = 0. Multiply both sides by A⁻¹ to find A⁻¹.</div>
+
+    <hr class="section-divider">
+
+    <!-- NOTES -->
+    <div class="section-label lbl-notes">📝 Short Notes</div>
+    <div class="notes-box">
+      <ul>
+        <li><strong>Eigenvalue:</strong> A scalar λ such that Ax = λx has a non-trivial solution. Find by solving det(A − λI) = 0.</li>
+        <li><strong>Eigenvector:</strong> Non-zero vector x satisfying Ax = λx. Found by substituting each λ back and solving (A − λI)x = 0.</li>
+        <li><strong>Properties of Eigenvalues:</strong> (i) Sum = trace(A), (ii) Product = det(A), (iii) A and Aᵀ have same eigenvalues, (iv) If λ is eigenvalue of A then λⁿ is eigenvalue of Aⁿ, (v) Eigenvalues of triangular/diagonal matrix are its diagonal elements.</li>
+        <li><strong>Cayley-Hamilton:</strong> Every square matrix satisfies its own characteristic equation. Use it to find A⁻¹, Aⁿ, and reduce higher powers of A.</li>
+        <li><strong>Diagonalization:</strong> Possible only if A has n linearly independent eigenvectors. D = diag(λ₁, λ₂, ..., λₙ).</li>
+        <li><strong>Similarity:</strong> Matrices A and B are similar if B = P⁻¹AP for some invertible P. Similar matrices have the same eigenvalues, trace, and determinant.</li>
+        <li><strong>PCA / SVD (1.5):</strong> PCA uses eigenvectors of covariance matrix. SVD: A = UΣVᵀ where U, V are orthogonal and Σ has singular values (square roots of eigenvalues of AᵀA).</li>
+        <li><strong>Derogatory Matrix:</strong> Minimal polynomial ≠ characteristic polynomial. Non-derogatory: they are equal.</li>
+      </ul>
+      <div class="tip">Always verify eigenvectors by checking Ax = λx. If in doubt about char. equation, verify by checking tr(A) = sum of roots and det(A) = product of roots.</div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- QUESTIONS -->
+    <div class="section-label lbl-questions">🎯 Question Blueprint + Solutions</div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q1</div>
+        <span>Find eigenvalues & eigenvectors of a 3×3 matrix</span>
+        <span class="q-type">⭐⭐⭐ Most Common</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Find eigenvalues and eigenvectors of \(A = \begin{pmatrix}2 & 1 & 0 \\ 0 & 2 & 1 \\ 0 & 0 & 3\end{pmatrix}\)</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Step 1 — Characteristic Equation</div>
+            \[\det(A - \lambda I) = 0\]
+            \[(2-\lambda)(2-\lambda)(3-\lambda) = 0\]
+            \[\Rightarrow \lambda_1 = 2\,(double),\;\lambda_2 = 3\]
+          </div>
+          <div class="sol-step"><div class="step-n">Step 2 — Eigenvector for λ = 2</div>
+            \[(A - 2I)\mathbf{x} = 0 \Rightarrow \begin{pmatrix}0&1&0\\0&0&1\\0&0&1\end{pmatrix}\mathbf{x}=0\]
+            From Row 2: x₃ = 0; From Row 1: x₂ = 0; x₁ = free. <br>
+            \[\mathbf{x}_1 = \begin{pmatrix}1\\0\\0\end{pmatrix}\]
+          </div>
+          <div class="sol-step"><div class="step-n">Step 3 — Eigenvector for λ = 3</div>
+            \[(A - 3I)\mathbf{x} = 0 \Rightarrow \begin{pmatrix}-1&1&0\\0&-1&1\\0&0&0\end{pmatrix}\mathbf{x}=0\]
+            x₂ = x₃; x₁ = x₂ = x₃. Set x₃ = 1: \[\mathbf{x}_2 = \begin{pmatrix}1\\1\\1\end{pmatrix}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q2</div>
+        <span>Verify Cayley-Hamilton & find A⁻¹ or A⁴</span>
+        <span class="q-type">⭐⭐⭐ High Probability</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Verify Cayley-Hamilton theorem for \(A = \begin{pmatrix}1 & 2 \\ 3 & 4\end{pmatrix}\) and find A⁻¹.</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Step 1 — Char. Equation</div>
+            \[\lambda^2 - \text{tr}(A)\lambda + \det(A) = 0\]
+            \[\lambda^2 - 5\lambda + (4-6) = 0 \;\Rightarrow\; \lambda^2 - 5\lambda - 2 = 0\]
+          </div>
+          <div class="sol-step"><div class="step-n">Step 2 — Verify p(A) = 0</div>
+            \[A^2 = \begin{pmatrix}7&10\\15&22\end{pmatrix},\quad 5A = \begin{pmatrix}5&10\\15&20\end{pmatrix}, \quad 2I = \begin{pmatrix}2&0\\0&2\end{pmatrix}\]
+            \[A^2 - 5A - 2I = \begin{pmatrix}7-5-2 & 10-10-0 \\ 15-15-0 & 22-20-2\end{pmatrix} = \begin{pmatrix}0&0\\0&0\end{pmatrix}\;\checkmark\]
+          </div>
+          <div class="sol-step"><div class="step-n">Step 3 — Find A⁻¹</div>
+            From p(A) = 0: \(A^2 - 5A - 2I = 0\). Multiply by A⁻¹:
+            \[A - 5I - 2A^{-1} = 0 \;\Rightarrow\; A^{-1} = \frac{1}{2}(A - 5I) = \frac{1}{2}\begin{pmatrix}-4&2\\3&-1\end{pmatrix} = \begin{pmatrix}-2&1\\3/2&-1/2\end{pmatrix}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q3</div>
+        <span>Diagonalize a matrix</span>
+        <span class="q-type">⭐⭐ Medium Probability</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Diagonalize \(A = \begin{pmatrix}4 & 1 \\ 2 & 3\end{pmatrix}\)</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Step 1 — Eigenvalues</div>
+            \[\lambda^2 - 7\lambda + 10 = 0 \Rightarrow (\lambda-5)(\lambda-2) = 0 \Rightarrow \lambda_1=5,\;\lambda_2=2\]
+          </div>
+          <div class="sol-step"><div class="step-n">Step 2 — Eigenvectors</div>
+            For λ=5: (A−5I)x=0 → \(\begin{pmatrix}-1&1\\2&-2\end{pmatrix}\) → x₁=x₂ → \(\mathbf{p}_1=\begin{pmatrix}1\\1\end{pmatrix}\)<br>
+            For λ=2: (A−2I)x=0 → \(\begin{pmatrix}2&1\\2&1\end{pmatrix}\) → 2x₁+x₂=0 → \(\mathbf{p}_2=\begin{pmatrix}1\\-2\end{pmatrix}\)
+          </div>
+          <div class="sol-step"><div class="step-n">Step 3 — Form P and D</div>
+            \[P = \begin{pmatrix}1&1\\1&-2\end{pmatrix},\quad D = \begin{pmatrix}5&0\\0&2\end{pmatrix},\quad P^{-1}AP = D\;\checkmark\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ MODULE 2 ══════════════════════════════════════════ -->
+<div class="module mod2" id="m2">
+  <div class="module-header">
+    <div class="num">2</div>
+    <div>
+      <h2>Successive Differentiation & Expansion of Functions</h2>
+      <div style="opacity:0.85;font-size:0.9em;margin-top:4px;">CO2 · 6 Hours · Units 2.1 – 2.2</div>
+    </div>
+  </div>
+  <div class="module-body">
+
+    <div class="section-label lbl-formula">📐 Formula Sheet</div>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h4>nᵗʰ Derivative — Standard Functions</h4>
+        <div class="f">
+          \[D^n(e^{ax}) = a^n e^{ax}\]
+          \[D^n(\sin(ax+b)) = a^n \sin\!\left(ax+b+\tfrac{n\pi}{2}\right)\]
+          \[D^n(\cos(ax+b)) = a^n \cos\!\left(ax+b+\tfrac{n\pi}{2}\right)\]
+          \[D^n(x^m) = \frac{m!}{(m-n)!}x^{m-n},\;m\geq n\]
+          \[D^n(\ln x) = \frac{(-1)^{n-1}(n-1)!}{x^n}\]
+          \[D^n\!\left(\frac{1}{ax+b}\right) = \frac{(-1)^n\,n!\,a^n}{(ax+b)^{n+1}}\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Leibnitz's Theorem</h4>
+        <div class="f">\[(uv)^{(n)} = \sum_{r=0}^{n} \binom{n}{r} u^{(r)} v^{(n-r)}\]</div>
+        <div style="font-size:0.85em;margin-top:8px;color:#555;">Choose u = algebraic (finite derivatives), v = trig/exp (endless derivatives)</div>
+      </div>
+      <div class="formula-card">
+        <h4>Maclaurin's Series</h4>
+        <div class="f">\[f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!}\,x^n\]
+          \[= f(0)+xf'(0)+\frac{x^2}{2!}f''(0)+\cdots\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Taylor's Series</h4>
+        <div class="f">\[f(x) = \sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n\]
+          \[f(x+h) = f(x)+hf'(x)+\frac{h^2}{2!}f''(x)+\cdots\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Standard Maclaurin Expansions</h4>
+        <div class="f">
+          \[e^x = 1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\]
+          \[\sin x = x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\]
+          \[\cos x = 1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots\]
+          \[\ln(1+x) = x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots\]
+          \[(1+x)^n = 1+nx+\frac{n(n-1)}{2!}x^2+\cdots\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>L'Hôpital's Rule (Self-Learning)</h4>
+        <div class="f">\[\lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)}\]</div>
+        <div style="font-size:0.85em;margin-top:8px;color:#555;">Apply when limit gives 0/0 or ∞/∞ form</div>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+    <div class="section-label lbl-notes">📝 Short Notes</div>
+    <div class="notes-box">
+      <ul>
+        <li><strong>Successive differentiation</strong> means finding the nᵗʰ derivative of a function. Memorize the standard forms above.</li>
+        <li><strong>Leibnitz Theorem Strategy:</strong> Always take u = polynomial (it'll become 0 after finite derivatives), v = the other function. Expand using binomial coefficients.</li>
+        <li><strong>Maclaurin vs Taylor:</strong> Maclaurin = expansion about x = 0. Taylor = expansion about x = a. Maclaurin is a special case of Taylor.</li>
+        <li><strong>Remainder Term:</strong> Lagrange form: \(R_n = \frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}\) for some c between a and x.</li>
+        <li><strong>Hyperbolic functions:</strong> sinh x = (eˣ − e⁻ˣ)/2, cosh x = (eˣ + e⁻ˣ)/2, their Maclaurin series are same as sin/cos but without alternating signs.</li>
+      </ul>
+      <div class="tip">When using Leibnitz theorem, write out all terms explicitly up to the required n. Don't skip steps — one sign error ruins everything!</div>
+    </div>
+
+    <hr class="section-divider">
+    <div class="section-label lbl-questions">🎯 Question Blueprint + Solutions</div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q1</div>
+        <span>Find nᵗʰ derivative using Leibnitz theorem</span>
+        <span class="q-type">⭐⭐⭐ Most Common</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Find the nᵗʰ derivative of \(y = x^2 e^{3x}\) using Leibnitz's theorem.</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Setup</div>
+            Let \(u = x^2\) (finite derivatives) and \(v = e^{3x}\) (endless derivatives).
+          </div>
+          <div class="sol-step"><div class="step-n">Derivatives</div>
+            \[u = x^2,\; u' = 2x,\; u'' = 2,\; u''' = 0\]
+            \[v^{(r)} = 3^r e^{3x}\]
+          </div>
+          <div class="sol-step"><div class="step-n">Leibnitz Formula (only 3 non-zero terms)</div>
+            \[y_n = \binom{n}{0}u\cdot v^{(n)} + \binom{n}{1}u'\cdot v^{(n-1)} + \binom{n}{2}u''\cdot v^{(n-2)}\]
+            \[= x^2\cdot 3^n e^{3x} + n(2x)\cdot 3^{n-1}e^{3x} + \frac{n(n-1)}{2}\cdot 2\cdot 3^{n-2}e^{3x}\]
+            \[\boxed{y_n = e^{3x}\cdot 3^{n-2}\bigl[9x^2 + 6nx + n(n-1)\bigr]}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q2</div>
+        <span>Expand using Maclaurin's / Taylor's series</span>
+        <span class="q-type">⭐⭐⭐ High Probability</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Expand \(\ln(1 + \sin x)\) using Maclaurin's series up to x⁴.</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Step 1 — Use known expansion of sin x</div>
+            \[\sin x = x - \frac{x^3}{6} + \cdots\]
+          </div>
+          <div class="sol-step"><div class="step-n">Step 2 — Substitute into ln(1+t) where t = sin x</div>
+            \[\ln(1+t) = t - \frac{t^2}{2} + \frac{t^3}{3} - \frac{t^4}{4}+\cdots\]
+            \[t = x-\tfrac{x^3}{6},\quad t^2 = x^2 - \tfrac{x^4}{3}+\cdots,\quad t^3 = x^3+\cdots,\quad t^4 = x^4+\cdots\]
+          </div>
+          <div class="sol-step"><div class="step-n">Step 3 — Collect terms</div>
+            \[\ln(1+\sin x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^3}{6} - \frac{x^4}{4}+\frac{x^4}{6}+\cdots\]
+            \[\boxed{= x - \frac{x^2}{2} + \frac{x^3}{6} - \frac{x^4}{12}+\cdots}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ MODULE 3 ══════════════════════════════════════════ -->
+<div class="module mod3" id="m3">
+  <div class="module-header">
+    <div class="num">3</div>
+    <div>
+      <h2>Integration: Review and New Techniques</h2>
+      <div style="opacity:0.85;font-size:0.9em;margin-top:4px;">CO3 · 8 Hours · Units 3.1 – 3.2</div>
+    </div>
+  </div>
+  <div class="module-body">
+
+    <div class="section-label lbl-formula">📐 Formula Sheet</div>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h4>Beta Function</h4>
+        <div class="f">
+          \[\beta(m,n) = \int_0^1 x^{m-1}(1-x)^{n-1}\,dx\]
+          \[\beta(m,n) = \frac{\Gamma(m)\,\Gamma(n)}{\Gamma(m+n)}\]
+          \[\beta(m,n) = \beta(n,m)\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Gamma Function</h4>
+        <div class="f">
+          \[\Gamma(n) = \int_0^\infty e^{-x}x^{n-1}\,dx\]
+          \[\Gamma(n+1) = n\,\Gamma(n) = n!\quad(n\in\mathbb{Z}^+)\]
+          \[\Gamma(1) = 1,\quad \Gamma\!\left(\tfrac{1}{2}\right) = \sqrt{\pi}\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Beta-Gamma Relation</h4>
+        <div class="f">
+          \[\int_0^{\pi/2}\sin^m\theta\cos^n\theta\,d\theta = \frac{\Gamma\!\left(\frac{m+1}{2}\right)\Gamma\!\left(\frac{n+1}{2}\right)}{2\,\Gamma\!\left(\frac{m+n+2}{2}\right)}\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>DUIS (Constant Limits)</h4>
+        <div class="f">
+          \[\frac{d}{d\alpha}\int_a^b f(x,\alpha)\,dx = \int_a^b \frac{\partial f}{\partial\alpha}\,dx\]
+        </div>
+        <div style="font-size:0.85em;margin-top:8px;color:#555;">Differentiation Under Integral Sign — Leibnitz Rule (constant limits)</div>
+      </div>
+      <div class="formula-card">
+        <h4>DUIS (Variable Limits)</h4>
+        <div class="f">
+          \[\frac{d}{d\alpha}\int_{a(\alpha)}^{b(\alpha)}f(x,\alpha)\,dx =\]
+          \[\int_{a}^{b}\frac{\partial f}{\partial\alpha}\,dx + f(b,\alpha)b'(\alpha) - f(a,\alpha)a'(\alpha)\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Useful Results</h4>
+        <div class="f">
+          \[\int_0^\infty e^{-x^2}dx = \frac{\sqrt{\pi}}{2}\]
+          \[\int_0^{\pi/2}\sin^n x\,dx = \int_0^{\pi/2}\cos^n x\,dx\]
+          \[\text{(Wallis's formula)}\]
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+    <div class="section-label lbl-notes">📝 Short Notes</div>
+    <div class="notes-box">
+      <ul>
+        <li><strong>Beta function</strong> is symmetric: β(m,n) = β(n,m). It connects to Γ via β(m,n) = Γ(m)Γ(n)/Γ(m+n).</li>
+        <li><strong>Gamma function</strong> generalizes factorial. Key: Γ(n+1) = n·Γ(n). Use this recursively. Γ(1/2) = √π is crucial for exam problems.</li>
+        <li><strong>Common integral forms to reduce to Beta/Gamma:</strong> ∫₀^∞ xⁿe⁻ˣdx = Γ(n+1), ∫₀^1 xᵐ(1−x)ⁿdx = β(m+1, n+1).</li>
+        <li><strong>DUIS Technique:</strong> Introduce parameter α, differentiate both sides w.r.t. α, evaluate, then integrate back. Very powerful for "tricky" definite integrals.</li>
+        <li><strong>Self-learning (Variable limits DUIS):</strong> Use full Leibnitz rule with extra boundary terms when limits are functions of the parameter.</li>
+      </ul>
+      <div class="tip">When you see ∫sin^m·cos^n, immediately think Beta function. Substitute sinθ = t if needed.</div>
+    </div>
+
+    <hr class="section-divider">
+    <div class="section-label lbl-questions">🎯 Question Blueprint + Solutions</div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q1</div>
+        <span>Evaluate integral using Beta/Gamma functions</span>
+        <span class="q-type">⭐⭐⭐ Most Common</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Evaluate \(\displaystyle\int_0^{\pi/2} \sin^5\theta\cos^3\theta\,d\theta\)</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Apply the formula</div>
+            m = 5, n = 3:
+            \[\int_0^{\pi/2}\sin^5\theta\cos^3\theta\,d\theta = \frac{\Gamma(3)\,\Gamma(2)}{2\,\Gamma(5)}\]
+          </div>
+          <div class="sol-step"><div class="step-n">Compute using formula</div>
+            \[= \frac{1}{2}\,\beta(3,2) = \frac{1}{2}\cdot\frac{\Gamma(3)\Gamma(2)}{\Gamma(5)} = \frac{1}{2}\cdot\frac{2!\cdot 1!}{4!} = \frac{1}{2}\cdot\frac{2}{24} = \boxed{\frac{1}{24}}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q2</div>
+        <span>Evaluate using DUIS (Differentiation Under Integral Sign)</span>
+        <span class="q-type">⭐⭐⭐ High Probability</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Evaluate \(\displaystyle I(\alpha) = \int_0^1 \frac{x^\alpha - 1}{\ln x}\,dx\)</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Differentiate w.r.t. α</div>
+            \[I'(\alpha) = \int_0^1 \frac{\partial}{\partial\alpha}\left(\frac{x^\alpha-1}{\ln x}\right)dx = \int_0^1 \frac{x^\alpha\ln x}{\ln x}\,dx = \int_0^1 x^\alpha\,dx\]
+            \[= \frac{1}{\alpha+1}\]
+          </div>
+          <div class="sol-step"><div class="step-n">Integrate back</div>
+            \[I(\alpha) = \ln(\alpha+1) + C\]
+          </div>
+          <div class="sol-step"><div class="step-n">Find C</div>
+            At α = 0: \(I(0) = \int_0^1 \frac{1-1}{\ln x}dx = 0 \Rightarrow C = 0\)
+            \[\boxed{I(\alpha) = \ln(\alpha+1)}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ MODULE 4 ══════════════════════════════════════════ -->
+<div class="module mod4" id="m4">
+  <div class="module-header">
+    <div class="num">4</div>
+    <div>
+      <h2>Rectification</h2>
+      <div style="opacity:0.85;font-size:0.9em;margin-top:4px;">CO4 · 4 Hours · Units 4.1 – 4.2</div>
+    </div>
+  </div>
+  <div class="module-body">
+
+    <div class="section-label lbl-formula">📐 Formula Sheet</div>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h4>Arc Length — Cartesian y = f(x)</h4>
+        <div class="f">\[L = \int_a^b \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Arc Length — Cartesian x = f(y)</h4>
+        <div class="f">\[L = \int_c^d \sqrt{1 + \left(\frac{dx}{dy}\right)^2}\,dy\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Arc Length — Parametric x(t), y(t)</h4>
+        <div class="f">\[L = \int_{t_1}^{t_2}\sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Arc Length — Polar r = f(θ)</h4>
+        <div class="f">\[L = \int_{\theta_1}^{\theta_2}\sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2}\,d\theta\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Important Curves</h4>
+        <div class="f">
+          Cycloid: x = a(t−sin t), y = a(1−cos t)<br>
+          Cardioid: r = a(1−cos θ)<br>
+          Astroid: x = a cos³t, y = a sin³t<br>
+          Circle: r = a sin θ or r = a cos θ
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Full Perimeter — Standard Curves</h4>
+        <div class="f">
+          Astroid \(x^{2/3}+y^{2/3}=a^{2/3}\): \(L = 6a\)<br>
+          Cardioid \(r=a(1-\cos\theta)\): \(L = 8a\)<br>
+          Circle radius r: \(L = 2\pi r\)
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+    <div class="section-label lbl-notes">📝 Short Notes</div>
+    <div class="notes-box">
+      <ul>
+        <li><strong>Rectification</strong> = finding the arc length (perimeter) of a curve.</li>
+        <li><strong>Cartesian:</strong> Most straightforward. Compute dy/dx, substitute into formula, evaluate integral.</li>
+        <li><strong>Parametric:</strong> Differentiate x and y w.r.t. t separately. The integrand becomes √(ẋ²+ẏ²).</li>
+        <li><strong>Polar:</strong> r is a function of θ. Compute dr/dθ. Limits of θ define the arc.</li>
+        <li><strong>Symmetry:</strong> For symmetric curves, compute length for part and multiply. E.g., cardioid is symmetric about θ = 0, so integrate from 0 to π and double.</li>
+      </ul>
+      <div class="tip">Memorize the perimeter of the astroid (6a) and cardioid (8a) directly — they're common exam answers!</div>
+    </div>
+
+    <hr class="section-divider">
+    <div class="section-label lbl-questions">🎯 Question Blueprint + Solutions</div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q1</div>
+        <span>Length of arc — Cartesian curve</span>
+        <span class="q-type">⭐⭐⭐ Very Common</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Find the length of the arc of the parabola \(y^2 = 4ax\) from vertex (0,0) to (a, 2a).</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Express x in terms of y</div>
+            \[x = \frac{y^2}{4a} \Rightarrow \frac{dx}{dy} = \frac{y}{2a}\]
+          </div>
+          <div class="sol-step"><div class="step-n">Arc Length formula</div>
+            \[L = \int_0^{2a}\sqrt{1+\frac{y^2}{4a^2}}\,dy\]
+            Let \(y = 2a\tan\theta\), \(dy = 2a\sec^2\theta\,d\theta\)
+          </div>
+          <div class="sol-step"><div class="step-n">Evaluate</div>
+            \[L = \int_0^{\pi/4} \sec\theta\cdot 2a\sec^2\theta\,d\theta = 2a\int_0^{\pi/4}\sec^3\theta\,d\theta\]
+            \[= 2a\left[\frac{\sec\theta\tan\theta}{2}+\frac{1}{2}\ln|\sec\theta+\tan\theta|\right]_0^{\pi/4}\]
+            \[\boxed{L = a\bigl[\sqrt{2}+\ln(1+\sqrt{2})\bigr]}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q2</div>
+        <span>Perimeter of polar curve (Cardioid)</span>
+        <span class="q-type">⭐⭐⭐ High Probability</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Find the perimeter of the cardioid \(r = a(1 - \cos\theta)\).</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Setup</div>
+            \[\frac{dr}{d\theta} = a\sin\theta\]
+            \[r^2 + \left(\frac{dr}{d\theta}\right)^2 = a^2(1-\cos\theta)^2 + a^2\sin^2\theta = 2a^2(1-\cos\theta)\]
+            \[= 4a^2\sin^2\!\left(\frac{\theta}{2}\right)\]
+          </div>
+          <div class="sol-step"><div class="step-n">Integrate (using symmetry, double the half)</div>
+            \[L = 2\int_0^\pi 2a\sin\!\left(\frac{\theta}{2}\right)d\theta = 4a\left[-2\cos\frac{\theta}{2}\right]_0^\pi = 4a\cdot 2 = \boxed{8a}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q3</div>
+        <span>Arc length of parametric curve (Cycloid)</span>
+        <span class="q-type">⭐⭐ Medium Probability</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Find the length of one arch of the cycloid \(x = a(t - \sin t),\; y = a(1 - \cos t)\).</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Derivatives</div>
+            \[\frac{dx}{dt} = a(1-\cos t),\quad \frac{dy}{dt} = a\sin t\]
+          </div>
+          <div class="sol-step"><div class="step-n">Compute integrand</div>
+            \[\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2 = a^2[(1-\cos t)^2+\sin^2 t] = 2a^2(1-\cos t) = 4a^2\sin^2\!\tfrac{t}{2}\]
+          </div>
+          <div class="sol-step"><div class="step-n">Integrate from 0 to 2π</div>
+            \[L = \int_0^{2\pi}2a\sin\tfrac{t}{2}\,dt = 2a\left[-2\cos\tfrac{t}{2}\right]_0^{2\pi} = 2a\cdot 4 = \boxed{8a}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ MODULE 5 ══════════════════════════════════════════ -->
+<div class="module mod5" id="m5">
+  <div class="module-header">
+    <div class="num">5</div>
+    <div>
+      <h2>Multiple Integration and Their Applications</h2>
+      <div style="opacity:0.85;font-size:0.9em;margin-top:4px;">CO5 · 15 Hours · Units 5.1 – 5.5 (Heaviest Module!)</div>
+    </div>
+  </div>
+  <div class="module-body">
+
+    <div class="section-label lbl-formula">📐 Formula Sheet</div>
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h4>Double Integral</h4>
+        <div class="f">\[\iint_R f(x,y)\,dA = \int_a^b\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Change to Polar</h4>
+        <div class="f">\[x = r\cos\theta,\;y = r\sin\theta\]
+          \[\iint f(x,y)\,dx\,dy = \iint f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta\]
+          <span style="color:#f39c12">⚠ Don't forget the Jacobian r!</span>
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Area via Double Integral</h4>
+        <div class="f">\[A = \iint_R dA = \int_a^b\int_{g_1}^{g_2}dy\,dx\]
+          In polar: \[A = \frac{1}{2}\int_{\theta_1}^{\theta_2}r^2\,d\theta\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Volume via Double Integral</h4>
+        <div class="f">\[V = \iint_R f(x,y)\,dA\]
+          (Volume under surface z=f(x,y) over region R)
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Triple Integral — Cartesian</h4>
+        <div class="f">\[\iiint_V f\,dV = \int\!\int\!\int f(x,y,z)\,dz\,dy\,dx\]</div>
+      </div>
+      <div class="formula-card">
+        <h4>Triple Integral — Cylindrical</h4>
+        <div class="f">\[x=r\cos\theta,\;y=r\sin\theta,\;z=z\]
+          \[dV = r\,dr\,d\theta\,dz\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Triple Integral — Spherical</h4>
+        <div class="f">\[x=\rho\sin\phi\cos\theta\]
+          \[y=\rho\sin\phi\sin\theta,\;z=\rho\cos\phi\]
+          \[dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Volume — Standard Formulas</h4>
+        <div class="f">
+          Sphere radius R: \(V = \frac{4}{3}\pi R^3\)<br>
+          Cylinder: \(V = \pi r^2 h\)<br>
+          Cone: \(V = \frac{1}{3}\pi r^2 h\)
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Change of Order of Integration</h4>
+        <div class="f">Sketch the region → identify new limits<br>
+          \[\int_0^a\int_0^x f\,dy\,dx = \int_0^a\int_y^a f\,dx\,dy\]
+        </div>
+      </div>
+      <div class="formula-card">
+        <h4>Mass of Lamina (Self-Learning)</h4>
+        <div class="f">\[M = \iint_R \rho(x,y)\,dA\]
+          \[\bar{x} = \frac{1}{M}\iint x\rho\,dA,\quad \bar{y} = \frac{1}{M}\iint y\rho\,dA\]
+        </div>
+      </div>
+    </div>
+
+    <div class="important">Module 5 carries the most marks (15 hrs). Focus heavily on: (1) Change of order of integration, (2) Change to polar coordinates, (3) Volume using triple integrals in cylindrical/spherical coordinates.</div>
+
+    <hr class="section-divider">
+    <div class="section-label lbl-notes">📝 Short Notes</div>
+    <div class="notes-box">
+      <ul>
+        <li><strong>Double integral evaluation:</strong> Integrate innermost first, then outer. Make sure limits are correct — if x is outer, y limits can be functions of x.</li>
+        <li><strong>Change of order:</strong> Always SKETCH the region first. Identify the same region with reversed integration order. Very common exam problem.</li>
+        <li><strong>Polar change:</strong> Use when region is a circle/sector or integrand has x²+y². Remember the extra r in dA = r dr dθ.</li>
+        <li><strong>Triple integrals:</strong> Cylindrical coordinates best for cylinders/cones. Spherical best for spheres and parts of spheres.</li>
+        <li><strong>Volume between surfaces:</strong> V = ∬(z_top − z_bottom) dA over the projected region R in the xy-plane.</li>
+        <li><strong>Area using double integral:</strong> Just integrate 1 over the region. In polar, A = ½∫r²dθ.</li>
+      </ul>
+      <div class="tip">For change of order problems, always draw the region! Label the boundary curves, find intersection points, then re-express the same region with swapped variable roles.</div>
+    </div>
+
+    <hr class="section-divider">
+    <div class="section-label lbl-questions">🎯 Question Blueprint + Solutions</div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q1</div>
+        <span>Change the order of integration</span>
+        <span class="q-type">⭐⭐⭐ Most Common</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Change the order of integration and evaluate \(\displaystyle\int_0^1\int_{x}^{\sqrt{x}} f(x,y)\,dy\,dx\), where f(x,y) = 1.</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Identify the region</div>
+            Original: x from 0 to 1, y from x to √x.<br>
+            Curves: y = x (line) and y = √x (i.e., x = y²).<br>
+            Intersection at (0,0) and (1,1).
+          </div>
+          <div class="sol-step"><div class="step-n">New limits (y is now outer)</div>
+            y from 0 to 1. For fixed y: x from y² to y.<br>
+            \[\int_0^1\int_{y^2}^{y}dx\,dy = \int_0^1[y - y^2]\,dy\]
+          </div>
+          <div class="sol-step"><div class="step-n">Evaluate</div>
+            \[= \left[\frac{y^2}{2} - \frac{y^3}{3}\right]_0^1 = \frac{1}{2} - \frac{1}{3} = \boxed{\frac{1}{6}}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q2</div>
+        <span>Double integral — change to polar</span>
+        <span class="q-type">⭐⭐⭐ High Probability</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Evaluate \(\displaystyle\int_0^{\infty}\int_0^{\infty} e^{-(x^2+y^2)}\,dx\,dy\) by changing to polar.</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Convert to polar</div>
+            x²+y² = r², dA = r dr dθ. Region: first quadrant → r: 0→∞, θ: 0→π/2
+            \[I = \int_0^{\pi/2}\int_0^\infty e^{-r^2}\cdot r\,dr\,d\theta\]
+          </div>
+          <div class="sol-step"><div class="step-n">Evaluate r-integral</div>
+            \[\int_0^\infty r e^{-r^2}dr = \frac{1}{2}\] (substitute u = r²)
+          </div>
+          <div class="sol-step"><div class="step-n">Evaluate θ-integral</div>
+            \[I = \int_0^{\pi/2}\frac{1}{2}\,d\theta = \frac{\pi}{4}\]
+            \[\therefore \int_0^\infty e^{-x^2}dx = \sqrt{I_{\text{full}}} = \boxed{\frac{\sqrt\pi}{2}}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q3</div>
+        <span>Volume using Triple Integral (Spherical/Cylindrical)</span>
+        <span class="q-type">⭐⭐⭐ High Probability</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Find the volume of the sphere \(x^2+y^2+z^2 = a^2\) using triple integration in spherical coordinates.</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Setup in spherical</div>
+            Limits: ρ: 0→a, φ: 0→π, θ: 0→2π. Jacobian = ρ²sinφ
+            \[V = \int_0^{2\pi}\int_0^\pi\int_0^a \rho^2\sin\phi\,d\rho\,d\phi\,d\theta\]
+          </div>
+          <div class="sol-step"><div class="step-n">Evaluate step by step</div>
+            \[\int_0^a\rho^2 d\rho = \frac{a^3}{3},\quad \int_0^\pi\sin\phi\,d\phi = 2,\quad \int_0^{2\pi}d\theta = 2\pi\]
+          </div>
+          <div class="sol-step"><div class="step-n">Final answer</div>
+            \[V = \frac{a^3}{3}\cdot 2\cdot 2\pi = \boxed{\frac{4}{3}\pi a^3}\;\checkmark\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-head">
+        <div class="q-num">Q4</div>
+        <span>Area enclosed by a curve</span>
+        <span class="q-type">⭐⭐ Medium Probability</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Find the area enclosed between the parabola \(y = x^2\) and the line \(y = x\).</div>
+        <button class="sol-toggle" onclick="toggleSol(this)">▶ Show Solution</button>
+        <div class="solution">
+          <div class="sol-step"><div class="step-n">Intersection</div>
+            x² = x → x = 0 or x = 1. Region: x from 0 to 1, y from x² to x.
+          </div>
+          <div class="sol-step"><div class="step-n">Double integral</div>
+            \[A = \int_0^1\int_{x^2}^{x}dy\,dx = \int_0^1(x-x^2)\,dx = \left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1 = \boxed{\frac{1}{6}}\]
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ EXAM BLUEPRINT ══════════════════════════════════════════ -->
+<div class="blueprint" id="blueprint">
+  <h2>📋 Complete Exam Blueprint</h2>
+  <p style="opacity:0.7;margin-bottom:20px;font-size:0.9em;">Weight based on hours allocated. Module 5 is the heaviest — prepare it thoroughly!</p>
+
+  <div class="bp-row">
+    <div class="bp-mod">M1 · Eigenvalues</div>
+    <div class="bp-bar"><div class="bp-fill" style="width:26.7%;background:linear-gradient(90deg,#e74c3c,#c0392b)"></div></div>
+    <div class="bp-hrs">12 hrs</div>
+  </div>
+  <div class="bp-row">
+    <div class="bp-mod">M2 · Differentiation</div>
+    <div class="bp-bar"><div class="bp-fill" style="width:13.3%;background:linear-gradient(90deg,#3498db,#2471a3)"></div></div>
+    <div class="bp-hrs">6 hrs</div>
+  </div>
+  <div class="bp-row">
+    <div class="bp-mod">M3 · Integration</div>
+    <div class="bp-bar"><div class="bp-fill" style="width:17.8%;background:linear-gradient(90deg,#27ae60,#1e8449)"></div></div>
+    <div class="bp-hrs">8 hrs</div>
+  </div>
+  <div class="bp-row">
+    <div class="bp-mod">M4 · Rectification</div>
+    <div class="bp-bar"><div class="bp-fill" style="width:8.9%;background:linear-gradient(90deg,#9b59b6,#7d3c98)"></div></div>
+    <div class="bp-hrs">4 hrs</div>
+  </div>
+  <div class="bp-row">
+    <div class="bp-mod">M5 · Mult. Integration</div>
+    <div class="bp-bar"><div class="bp-fill" style="width:33.3%;background:linear-gradient(90deg,#e67e22,#d35400)"></div></div>
+    <div class="bp-hrs">15 hrs</div>
+  </div>
+
+  <div style="margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+    <div style="background:rgba(255,255,255,0.08);padding:16px;border-radius:10px;">
+      <div style="color:#f39c12;font-weight:800;margin-bottom:8px;">⭐⭐⭐ Sure Questions</div>
+      <ul style="font-size:0.88em;padding-left:16px;opacity:0.85;line-height:1.8;">
+        <li>Eigenvalues + eigenvectors of 3×3</li>
+        <li>Cayley-Hamilton + find A⁻¹</li>
+        <li>nᵗʰ derivative (Leibnitz)</li>
+        <li>Change of order of integration</li>
+        <li>Volume of sphere (spherical coords)</li>
+        <li>Perimeter of cardioid</li>
+        <li>Beta-Gamma integral</li>
+      </ul>
+    </div>
+    <div style="background:rgba(255,255,255,0.08);padding:16px;border-radius:10px;">
+      <div style="color:#e74c3c;font-weight:800;margin-bottom:8px;">⚠️ Common Traps</div>
+      <ul style="font-size:0.88em;padding-left:16px;opacity:0.85;line-height:1.8;">
+        <li>Forgetting Jacobian r in polar</li>
+        <li>Wrong sign in char. equation</li>
+        <li>Leibnitz — wrong choice of u, v</li>
+        <li>Not doubling for symmetric curves</li>
+        <li>Wrong limits in change of order</li>
+        <li>Forgetting ρ²sinφ in spherical</li>
+        <li>Γ(1/2) = √π, not 1</li>
+      </ul>
+    </div>
+    <div style="background:rgba(255,255,255,0.08);padding:16px;border-radius:10px;">
+      <div style="color:#27ae60;font-weight:800;margin-bottom:8px;">🎯 Last-Minute Memorize</div>
+      <ul style="font-size:0.88em;padding-left:16px;opacity:0.85;line-height:1.8;">
+        <li>Σλ = tr(A), Πλ = det(A)</li>
+        <li>Cardioid perimeter = 8a</li>
+        <li>Astroid perimeter = 6a</li>
+        <li>Cycloid one arch = 8a</li>
+        <li>Γ(1/2)=√π, Γ(1)=1</li>
+        <li>β(m,n)=Γ(m)Γ(n)/Γ(m+n)</li>
+        <li>Sphere volume = 4πr³/3</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:30px;color:#888;font-size:0.85em;">
+  📐 Math Study Guide · All 5 Modules Covered · Good luck on your exam! 🍀<br>
+  <span style="font-size:0.8em;">Tip: Use Ctrl+P / Cmd+P to print this as PDF for offline use</span>
+</div>
+
+</div><!-- end container -->
+
+<script>
+function toggleSol(btn) {
+  const sol = btn.nextElementSibling;
+  sol.classList.toggle('open');
+  btn.textContent = sol.classList.contains('open') ? '▼ Hide Solution' : '▶ Show Solution';
+}
+</script>
+</body>
+</html>
